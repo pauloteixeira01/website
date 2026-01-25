@@ -7,6 +7,12 @@ Here we talk about technology like:
 - Data Science
 - Robotics
 
+### Clone the Project
+
+```bash
+git clone git@github.com:pauloteixeira01/website.git
+```
+
 ### Download dependences
 
 ```bash
@@ -28,5 +34,5 @@ npm run dev
 
 [paulocyberpunk.vercel.app](paulocyberpunk.vercel.app)
 
-![banner](img/screen.png)
+![banner](public/img/screen.png)
    
