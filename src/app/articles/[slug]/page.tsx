@@ -5,6 +5,7 @@ import { Inter } from "next/font/google";
 import { articles } from "@/components/ArticlesGrid/articles";
 import FormatUsbDriveArticle from "../_content/FormatUsbDriveArticle";
 import WhatIsAComputer from "../_content/WhatIsAComputer";
+import ProgrammingLogic from "../_content/ProgrammingLogic";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -14,6 +15,7 @@ const inter = Inter({
 const contentBySlug: Record<string, React.ComponentType> = {
   "format-usb-drive-using-terminal-debian-ubuntu": FormatUsbDriveArticle,
   "what-is-a-computer": WhatIsAComputer,
+  "programming-logic": ProgrammingLogic,
 };
 
 export default async function ArticlePage(props: {

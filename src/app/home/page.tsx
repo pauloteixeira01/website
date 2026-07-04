@@ -18,7 +18,7 @@ export default function Home() {
         '
         >
           Welcome to my website. <br />
-          Here you find posts talk about technology.
+          Here you find posts about technology.
         </span>
         <div className='w-full bg-black flex justify-center sm:w-2/5 sm:rounded-4xl'>
           <Image
