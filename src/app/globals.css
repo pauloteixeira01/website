@@ -3,46 +3,20 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
-  --font-orbitron: "Orbitron", sans-serif;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  --font-orbitron: var(--font-orbitron-next), sans-serif;
+  --font-sharetech: var(--font-sharetech-next), monospace;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    /* --background: #0a0a0a; */
     --foreground: #ededed;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
-
-.font-orbitron {
-  font-family: var(--font-orbitron);
-}
-
-.font-sharetech {
-  font-family: var(--font-sharetech);
-}
-
-/* Estilo customizado pro scrollbar */
-::-webkit-scrollbar {
-  width: 12px;
-  border-radius: 10px;
-  background-color: whitesmoke;
-}
-::-webkit-scrollbar-thumb {
-  border-radius: 10px;
-  background-color: darkgray;
 }
 
 html,
@@ -50,59 +24,100 @@ body {
   overscroll-behavior: contain;
 }
 
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Scrollbar */
+
+html {
+  scrollbar-width: auto;
+  scrollbar-color: darkgray whitesmoke;
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+  border-radius: 10px;
+  background-color: whitesmoke;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+  background-color: darkgray;
+}
+
+/* High-tech panel */
+
 .title {
   position: relative;
   background: rgba(0, 0, 0, 0.9);
   border-radius: 2.5rem;
   padding: 2rem;
 
-  /* borda neon */
   border: 1px solid rgba(34, 197, 94, 0.7);
-  box-shadow: 0 0 20px rgba(34, 197, 94, 0.6), 0 0 40px rgba(56, 189, 248, 0.3);
 
-  /* texto mais “terminal” */
-  /* font-family: var(--font-sharetech, var(--font-orbitron, system-ui)); */
+  box-shadow:
+    0 0 20px rgba(34, 197, 94, 0.6),
+    0 0 40px rgba(56, 189, 248, 0.3);
+
   letter-spacing: 0.06em;
 }
 
-/* gradiente animado na borda (efeito painel high-tech) */
+/* Animated neon border */
+
 .title::before {
   content: "";
   position: absolute;
   inset: -2px;
   border-radius: inherit;
+
   background: linear-gradient(120deg, #22c55e, #38bdf8, #a855f7, #22c55e);
+
   z-index: -1;
   opacity: 0.5;
   filter: blur(6px);
   background-size: 300% 300%;
+
   animation: contact-border-glow 8s linear infinite;
 }
 
-/* linhas de scan / CRT */
+/* CRT scanlines */
+
 .title::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
+
   background-image: linear-gradient(
     rgba(255, 255, 255, 0.06) 1px,
     transparent 1px
   );
+
   background-size: 100% 3px;
   mix-blend-mode: soft-light;
   opacity: 0.35;
 }
 
+/* Animations */
+
 @keyframes contact-border-glow {
-  0% {
+  0%,
+  100% {
     background-position: 0% 50%;
   }
+
   50% {
     background-position: 100% 50%;
   }
-  100% {
-    background-position: 0% 50%;
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .title::before {
+    animation: none;
   }
 }
