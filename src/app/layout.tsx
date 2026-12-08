@@ -6,13 +6,13 @@ import Header from "@/components/Header";
 
 const orbitron = Orbitron({
   subsets: ["latin"],
-  variable: "--font-orbitron",
+  variable: "--font-orbitron-next",
 });
 
 const shareTechMono = Share_Tech_Mono({
   subsets: ["latin"],
   weight: "400",
-  variable: "--font-sharetech",
+  variable: "--font-sharetech-next",
 });
 
 export const metadata: Metadata = {
@@ -26,9 +26,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang='en' className={shareTechMono.variable}>
+    <html
+      lang='en'
+      className={`${orbitron.variable} ${shareTechMono.variable}`}
+    >
       <body className='font-orbitron'>
         <Header />
+
         <main className='min-h-screen bg-[url("/img/bg.jpg")] bg-cover bg-center flex flex-col items-center justify-center'>
           {children}
         </main>
