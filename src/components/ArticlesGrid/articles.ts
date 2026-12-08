@@ -33,4 +33,21 @@ export const articles = [
     readingTime: "20 min",
     image: "/img/computers.svg",
   },
+  {
+    title: "Programming Logic: Teaching Computers to Solve Problems.",
+    slug: "programming-logic",
+    category: "Computer Science",
+    tags: [
+      "programming",
+      "programming-logic",
+      "algorithms",
+      "problem-solving",
+      "computer-science",
+    ],
+    excerpt:
+      "Learn what programming logic really is, why it matters more than any programming language, and how algorithms allow computers to solve problems step by step.",
+    date: "2026-07-04",
+    readingTime: "12 min",
+    image: "/img/logic.png",
+  },
 ];
