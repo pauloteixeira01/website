@@ -1,81 +1,173 @@
-import Image from "next/image";
+import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Inter } from "next/font/google";
+import { FaArrowLeft } from "react-icons/fa6";
 
-import { articles } from "@/components/ArticlesGrid/articles";
+import { inter } from "@/shared/fonts";
+
+import {
+  articles,
+  getArticleBySlug,
+  getAdjacentArticles,
+  getRelatedArticles,
+} from "@/data/articles";
+
+import ReaderHeader from "@/components/archives/reader/ReaderHeader";
+import ReadingProgress from "@/components/archives/reader/ReadingProgress";
+import TableOfContents from "@/components/archives/reader/TableOfContents";
+import ReaderNavigation from "@/components/archives/reader/ReaderNavigation";
+import RelatedRecords from "@/components/archives/reader/RelatedRecords";
+import ImmersiveMode from "@/components/archives/reader/ImmersiveMode";
+
 import FormatUsbDriveArticle from "../_content/FormatUsbDriveArticle";
 import WhatIsAComputer from "../_content/WhatIsAComputer";
 import ProgrammingLogic from "../_content/ProgrammingLogic";
 
-const inter = Inter({
-  subsets: ["latin"],
-  display: "swap",
-});
+type ArticlePageProps = {
+  params: Promise<{
+    slug: string;
+  }>;
+};
 
-const contentBySlug: Record<string, React.ComponentType> = {
+const contentBySlug: Partial<Record<string, React.ComponentType>> = {
   "format-usb-drive-using-terminal-debian-ubuntu": FormatUsbDriveArticle,
+
   "what-is-a-computer": WhatIsAComputer,
+
   "programming-logic": ProgrammingLogic,
 };
 
-export default async function ArticlePage(props: {
-  params: Promise<{ slug: string }>;
-}) {
-  const { slug } = await props.params;
+export function generateStaticParams() {
+  return articles.map((article) => ({
+    slug: article.slug,
+  }));
+}
 
-  const article = articles.find((a) => a.slug === slug);
+export async function generateMetadata({
+  params,
+}: ArticlePageProps): Promise<Metadata> {
+  const { slug } = await params;
+
+  const article = getArticleBySlug(slug);
 
   if (!article) {
-    return notFound();
+    return {
+      title: "Record Not Found | My World",
+    };
+  }
+
+  return {
+    title: `${article.title} | My World`,
+    description: article.excerpt,
+    keywords: [...article.tags],
+    authors: [{ name: "Paulo Teixeira" }],
+    openGraph: {
+      title: article.title,
+      description: article.excerpt,
+      type: "article",
+      publishedTime: article.date,
+      tags: [...article.tags],
+    },
+  };
+}
+
+export default async function ArticlePage({ params }: ArticlePageProps) {
+  const { slug } = await params;
+
+  const article = getArticleBySlug(slug);
+
+  if (!article) {
+    notFound();
   }
 
   const ArticleContent = contentBySlug[slug];
 
+  const { previous, next } = getAdjacentArticles(slug);
+
+  const relatedArticles = getRelatedArticles(slug);
+
   return (
     <section
-      className={`
-        ${inter.className}
-        w-full h-full flex justify-center px-4 py-10 sm:px-8
-        bg-black/80 text-neutral-100 pt-28
-      `}
+      id='reader-top'
+      className='mx-auto w-full max-w-400 scroll-mt-28 px-5 py-6 lg:px-10 lg:py-8'
     >
-      <article className='w-full px-2 sm:px-10'>
-        <div className='relative w-full h-20 sm:h-44'>
-          <Image
-            src={article.image}
-            alt={article.title}
-            fill
-            className='object-contain'
+      {/* Reader controls */}
+
+      <div className='mb-6 flex flex-wrap items-center justify-between gap-4'>
+        <Link
+          href='/articles'
+          className='inline-flex items-center gap-3 text-sm tracking-widest text-primary transition-colors hover:text-secondary'
+        >
+          <FaArrowLeft aria-hidden='true' />
+          RETURN_TO_ARCHIVES
+        </Link>
+
+        <ImmersiveMode />
+      </div>
+
+      {/* Record header */}
+
+      <ReaderHeader article={article} />
+
+      {/* Reading progress */}
+
+      <div className='sticky top-28 z-30 mt-5'>
+        <ReadingProgress key={article.id} targetId='article-content' />
+      </div>
+
+      {/* Neural reader layout */}
+
+      <div className='mx-auto mt-6 grid w-full max-w-7xl items-start gap-6 lg:grid-cols-[280px_minmax(0,1fr)] xl:grid-cols-[300px_minmax(0,1fr)]'>
+        {/* Record index */}
+
+        <aside className='min-w-0 lg:sticky lg:top-48'>
+          <TableOfContents
+            key={article.id}
+            targetId='article-content'
+            articleId={article.id}
           />
-          <div className='absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent' />
-          <span className='absolute top-3 left-3 text-xs px-3 py-1 rounded-full bg-black/70 border border-green-400/60 text-green-400 font-semibold'>
-            {article.category}
-          </span>
-        </div>
-        <p className='text-xs text-neutral-400 mb-2'>
-          {new Date(article.date).toLocaleDateString("pt-BR")} •{" "}
-          {article.readingTime}
-        </p>
+        </aside>
 
-        <h1 className='text-3xl sm:text-4xl font-bold mb-4 text-green-400'>
-          {article.title}
-        </h1>
+        {/* Reading area */}
 
-        <p className='text-base sm:text-lg leading-relaxed text-neutral-300 mb-8'>
-          {article.excerpt}
-        </p>
-
-        {ArticleContent ? (
-          <ArticleContent />
-        ) : (
-          <div className='text-base sm:text-lg leading-relaxed text-neutral-200 bg-black/70 p-4 sm:rounded-2xl'>
-            <p>
-              The full content for this article is coming soon. Check back
-              later.
-            </p>
+        <article
+          aria-label={article.title}
+          className='cyber-panel w-full min-w-0'
+        >
+          <div className='border-b border-primary/20 bg-primary/5 px-5 py-3 text-xs tracking-widest text-primary'>
+            {"// RECORD_CONTENT"}
           </div>
-        )}
-      </article>
+
+          <div
+            id='article-content'
+            className={`${inter.className} min-w-0 p-4 leading-relaxed text-foreground sm:p-8`}
+          >
+            {ArticleContent ? (
+              <ArticleContent />
+            ) : (
+              <p className='text-muted'>
+                The full content for this record is coming soon.
+              </p>
+            )}
+          </div>
+
+          {/* Record footer */}
+
+          <div className='flex flex-wrap items-center justify-between gap-4 border-t border-primary/20 bg-primary/5 px-5 py-4 text-xs tracking-widest text-muted'>
+            <span>RECORD: {article.id}</span>
+
+            <span className='text-primary'>END_OF_RECORD_</span>
+          </div>
+        </article>
+      </div>
+
+      {/* Reader navigation and related records */}
+
+      <div className='mx-auto mt-8 w-full max-w-7xl'>
+        <ReaderNavigation previous={previous} next={next} />
+
+        <RelatedRecords articles={relatedArticles} />
+      </div>
     </section>
   );
 }

@@ -1,15 +1,21 @@
+import CodeTerminal from "@/components/archives/reader/CodeTerminal";
+
 export default function ProgrammingLogic() {
   return (
-    <div className='text-base sm:text-lg leading-relaxed text-neutral-200 space-y-8 bg-black/60 p-6 sm:rounded-2xl'>
+    <div className='space-y-10 text-base leading-relaxed text-foreground sm:text-lg'>
+      {/* 01 — Introduction */}
+
       <section className='space-y-4'>
-        <h2 className='text-2xl font-bold text-green-400'>Introduction</h2>
+        <h2 id='arc-003-section-1' className='text-2xl font-bold text-primary'>
+          Introduction
+        </h2>
 
         <p>
           Programming is often mistaken for learning a programming language.
           Beginners usually ask:
         </p>
 
-        <ul className='list-disc list-inside space-y-1'>
+        <ul className='list-inside list-disc space-y-1'>
           <li>Should I learn JavaScript?</li>
           <li>Is Python easier?</li>
           <li>Should I start with C++?</li>
@@ -24,7 +30,7 @@ export default function ProgrammingLogic() {
 
         <p>
           That skill is called{" "}
-          <strong className='text-green-300'>programming logic</strong>.
+          <strong className='text-secondary'>programming logic</strong>.
         </p>
 
         <p>
@@ -34,8 +40,12 @@ export default function ProgrammingLogic() {
         </p>
       </section>
 
+      {/* 02 — What Is Logic? */}
+
       <section className='space-y-4'>
-        <h2 className='text-2xl font-bold text-green-400'>What Is Logic?</h2>
+        <h2 id='arc-003-section-2' className='text-2xl font-bold text-primary'>
+          What Is Logic?
+        </h2>
 
         <p>
           Logic is the study of valid reasoning. Every day we use logic without
@@ -44,7 +54,7 @@ export default function ProgrammingLogic() {
 
         <p>Imagine you want to make coffee. You naturally follow a sequence:</p>
 
-        <ol className='list-decimal list-inside space-y-1'>
+        <ol className='list-inside list-decimal space-y-1'>
           <li>Fill the kettle with water.</li>
           <li>Heat the water.</li>
           <li>Place coffee in the filter.</li>
@@ -59,8 +69,10 @@ export default function ProgrammingLogic() {
         </p>
       </section>
 
+      {/* 03 — Computers Do Not Think */}
+
       <section className='space-y-4'>
-        <h2 className='text-2xl font-bold text-green-400'>
+        <h2 id='arc-003-section-3' className='text-2xl font-bold text-primary'>
           Computers Do Not Think
         </h2>
 
@@ -71,7 +83,7 @@ export default function ProgrammingLogic() {
 
         <p>Consider this instruction:</p>
 
-        <blockquote className='border-l-4 border-green-500 pl-4 italic text-neutral-300'>
+        <blockquote className='border-l-4 border-primary bg-primary/5 py-3 pl-4 italic text-muted'>
           Calculate the average grade of a student.
         </blockquote>
 
@@ -80,7 +92,7 @@ export default function ProgrammingLogic() {
           The computer needs every step explicitly described:
         </p>
 
-        <ol className='list-decimal list-inside space-y-1'>
+        <ol className='list-inside list-decimal space-y-1'>
           <li>Read the first grade.</li>
           <li>Read the second grade.</li>
           <li>Add both values.</li>
@@ -94,8 +106,12 @@ export default function ProgrammingLogic() {
         </p>
       </section>
 
+      {/* 04 — Algorithms */}
+
       <section className='space-y-4'>
-        <h2 className='text-2xl font-bold text-green-400'>Algorithms</h2>
+        <h2 id='arc-003-section-4' className='text-2xl font-bold text-primary'>
+          Algorithms
+        </h2>
 
         <p>
           A logical solution to a problem is called an algorithm. An algorithm
@@ -103,25 +119,22 @@ export default function ProgrammingLogic() {
           input into an expected output.
         </p>
 
-        <div className='space-y-3'>
-          <p className='font-semibold text-green-300'>Input:</p>
-          <pre className='rounded-xl bg-black/80 p-4 text-sm overflow-x-auto'>
-            <code>{`3
-5`}</code>
-          </pre>
+        <div className='space-y-4'>
+          <CodeTerminal
+            language='input'
+            code={`3
+5`}
+          />
 
-          <p className='font-semibold text-green-300'>Algorithm:</p>
-          <pre className='rounded-xl bg-black/80 p-4 text-sm overflow-x-auto'>
-            <code>{`Read the first number
+          <CodeTerminal
+            language='pseudocode'
+            code={`Read the first number
 Read the second number
 Add them
-Display the result`}</code>
-          </pre>
+Display the result`}
+          />
 
-          <p className='font-semibold text-green-300'>Output:</p>
-          <pre className='rounded-xl bg-black/80 p-4 text-sm overflow-x-auto'>
-            <code>{`8`}</code>
-          </pre>
+          <CodeTerminal language='output' code='8' />
         </div>
 
         <p>
@@ -130,8 +143,10 @@ Display the result`}</code>
         </p>
       </section>
 
+      {/* 05 — Programming Languages */}
+
       <section className='space-y-4'>
-        <h2 className='text-2xl font-bold text-green-400'>
+        <h2 id='arc-003-section-5' className='text-2xl font-bold text-primary'>
           Programming Languages Are Just Ways to Express Algorithms
         </h2>
 
@@ -140,20 +155,11 @@ Display the result`}</code>
           programming language.
         </p>
 
-        <p className='font-semibold text-green-300'>JavaScript</p>
-        <pre className='rounded-xl bg-black/80 p-4 text-sm overflow-x-auto'>
-          <code>{`const sum = a + b;`}</code>
-        </pre>
+        <CodeTerminal language='javascript' code='const sum = a + b;' />
 
-        <p className='font-semibold text-green-300'>Python</p>
-        <pre className='rounded-xl bg-black/80 p-4 text-sm overflow-x-auto'>
-          <code>{`sum = a + b`}</code>
-        </pre>
+        <CodeTerminal language='python' code='sum = a + b' />
 
-        <p className='font-semibold text-green-300'>Java</p>
-        <pre className='rounded-xl bg-black/80 p-4 text-sm overflow-x-auto'>
-          <code>{`int sum = a + b;`}</code>
-        </pre>
+        <CodeTerminal language='java' code='int sum = a + b;' />
 
         <p>
           The syntax changes. The logic remains exactly the same. This is why
@@ -162,8 +168,10 @@ Display the result`}</code>
         </p>
       </section>
 
+      {/* 06 — The Fundamental Building Blocks */}
+
       <section className='space-y-4'>
-        <h2 className='text-2xl font-bold text-green-400'>
+        <h2 id='arc-003-section-6' className='text-2xl font-bold text-primary'>
           The Fundamental Building Blocks
         </h2>
 
@@ -172,33 +180,54 @@ Display the result`}</code>
           logical structures.
         </p>
 
-        <h3 className='text-xl font-semibold text-green-300'>Sequence</h3>
+        <h3
+          id='arc-003-sequence'
+          className='text-xl font-semibold text-secondary'
+        >
+          Sequence
+        </h3>
+
         <p>Instructions executed one after another.</p>
 
-        <pre className='rounded-xl bg-black/80 p-4 text-sm overflow-x-auto'>
-          <code>{`Read name
+        <CodeTerminal
+          language='pseudocode'
+          code={`Read name
 Print greeting
-End`}</code>
-        </pre>
+End`}
+        />
 
-        <h3 className='text-xl font-semibold text-green-300'>Selection</h3>
+        <h3
+          id='arc-003-selection'
+          className='text-xl font-semibold text-secondary'
+        >
+          Selection
+        </h3>
+
         <p>Making decisions.</p>
 
-        <pre className='rounded-xl bg-black/80 p-4 text-sm overflow-x-auto'>
-          <code>{`If age >= 18
+        <CodeTerminal
+          language='pseudocode'
+          code={`If age >= 18
   Allow access
 Otherwise
-  Deny access`}</code>
-        </pre>
+  Deny access`}
+        />
 
-        <h3 className='text-xl font-semibold text-green-300'>Repetition</h3>
+        <h3
+          id='arc-003-repetition'
+          className='text-xl font-semibold text-secondary'
+        >
+          Repetition
+        </h3>
+
         <p>Repeating instructions.</p>
 
-        <pre className='rounded-xl bg-black/80 p-4 text-sm overflow-x-auto'>
-          <code>{`Repeat while there are files remaining
+        <CodeTerminal
+          language='pseudocode'
+          code={`Repeat while there are files remaining
   Process file
-End`}</code>
-        </pre>
+End`}
+        />
 
         <p>
           Nearly every computer program ever written is composed of combinations
@@ -206,8 +235,10 @@ End`}</code>
         </p>
       </section>
 
+      {/* 07 — Breaking Down Problems */}
+
       <section className='space-y-4'>
-        <h2 className='text-2xl font-bold text-green-400'>
+        <h2 id='arc-003-section-7' className='text-2xl font-bold text-primary'>
           Breaking Down Problems
         </h2>
 
@@ -219,13 +250,13 @@ End`}</code>
 
         <p>Instead of thinking:</p>
 
-        <blockquote className='border-l-4 border-green-500 pl-4 italic text-neutral-300'>
+        <blockquote className='border-l-4 border-primary bg-primary/5 py-3 pl-4 italic text-muted'>
           Build an online store.
         </blockquote>
 
         <p>They think:</p>
 
-        <ul className='list-disc list-inside space-y-1'>
+        <ul className='list-inside list-disc space-y-1'>
           <li>Register users.</li>
           <li>Display products.</li>
           <li>Add items to cart.</li>
@@ -239,15 +270,19 @@ End`}</code>
         </p>
       </section>
 
+      {/* 08 — Logic Before Code */}
+
       <section className='space-y-4'>
-        <h2 className='text-2xl font-bold text-green-400'>Logic Before Code</h2>
+        <h2 id='arc-003-section-8' className='text-2xl font-bold text-primary'>
+          Logic Before Code
+        </h2>
 
         <p>
           Many people start by memorizing syntax. This usually leads to
           frustration. Instead, begin with questions like:
         </p>
 
-        <ul className='list-disc list-inside space-y-1'>
+        <ul className='list-inside list-disc space-y-1'>
           <li>What information do I have?</li>
           <li>What information do I need?</li>
           <li>What transformations are required?</li>
@@ -261,8 +296,12 @@ End`}</code>
         </p>
       </section>
 
+      {/* 09 — Conclusion */}
+
       <section className='space-y-4'>
-        <h2 className='text-2xl font-bold text-green-400'>Conclusion</h2>
+        <h2 id='arc-003-section-9' className='text-2xl font-bold text-primary'>
+          Conclusion
+        </h2>
 
         <p>
           Programming is not primarily about computers. It is about reasoning. A

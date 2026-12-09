@@ -677,3 +677,54 @@ body {
     opacity: 0.5;
   }
 }
+
+/* ==========================================
+   NEURAL READER
+   ========================================== */
+
+#article-content h2,
+#article-content h3 {
+  scroll-margin-top: 200px;
+}
+
+/* ==========================================
+   IMMERSIVE READING MODE
+   ========================================== */
+
+body.immersive-reading {
+  background-color: var(--background);
+  background-image: none;
+}
+
+body.immersive-reading .matrix-rain,
+body.immersive-reading .crt-overlay {
+  display: none;
+}
+
+body.immersive-reading .neon-text,
+body.immersive-reading .neon-text-cyan {
+  text-shadow: none;
+}
+
+body.immersive-reading .glitch-layer {
+  display: none;
+}
+
+body.immersive-reading .terminal-cursor {
+  animation: none;
+}
+
+body.immersive-reading .cyber-panel {
+  background: var(--surface);
+  box-shadow: none;
+}
+
+body.immersive-reading .cyber-scanlines::after {
+  display: none;
+}
+
+body.immersive-reading .shadow-neon-green,
+body.immersive-reading .shadow-neon-cyan,
+body.immersive-reading .shadow-neon-purple {
+  box-shadow: none;
+}

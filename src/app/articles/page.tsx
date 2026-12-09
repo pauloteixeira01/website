@@ -1,25 +1,22 @@
-"use client";
+import type { Metadata } from "next";
 
-import ArticlesGrid from "@/components/ArticlesGrid";
-// import CategoriesBar from "@/components/CategoriesBar";
+import ArchiveHeader from "@/components/archives/ArchiveHeader";
+import ArchiveExplorer from "@/components/archives/ArchiveExplorer";
 
-export default function Article() {
+import { articles } from "@/data/articles";
+
+export const metadata: Metadata = {
+  title: "Archives | My World",
+  description:
+    "Explore an independent knowledge database covering technology, computing, science, artificial intelligence and the digital universe.",
+};
+
+export default function ArticlesPage() {
   return (
-    <div className='w-full h-lvh pt-24 sm:pt-26'>
-      <div className='h-full flex flex-col items-center justify-between sm:justify-around'>
-        <h1 className='title text-2xl text-[#00ff00] sm:text-[26px]'>
-          Articles!
-        </h1>
+    <section className='mx-auto w-full max-w-400 px-5 py-6 lg:px-10 lg:py-8'>
+      <ArchiveHeader />
 
-        <section className='w-full h-full flex flex-col items-center py-10 text-green-400 bg-black/80 px-4 mt-10'>
-          <h1 className='text-2xl sm:text-4xl font-bold mb-2'>
-            Artigos & Insights
-          </h1>
-
-          {/* <CategoriesBar /> */}
-          <ArticlesGrid />
-        </section>
-      </div>
-    </div>
+      <ArchiveExplorer articles={articles} />
+    </section>
   );
 }
